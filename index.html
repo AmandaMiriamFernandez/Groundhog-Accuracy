@@ -19,7 +19,7 @@
             font-family: Georgia, 'Times New Roman', Times, serif;
             text-rendering: optimizeLegibility;
             background: #fafaf7;
-            color: #2b2b2b;
+            color: #000;
         }
 
         .content {
@@ -32,24 +32,11 @@
         }
 
         a {
-            color: #5a7d3a;
+            color: #000;
         }
 
         a:hover {
-            color: #3d5a25;
-        }
-
-        .footer {
-            background: #3d2b1f;
-            color: #d4c5b0;
-            text-align: center;
-            font-size: 0.8em;
-            margin-top: 4em;
-            padding: 4em 0;
-        }
-
-        .footer a {
-            color: #a8c97a;
+            color: #000;
         }
 
         figure {
@@ -61,7 +48,7 @@
             font-size: 0.8em;
             text-align: center;
             margin-top: 0.5em;
-            color: #666;
+            color: #000;
         }
 
         h1 {
@@ -69,14 +56,14 @@
             font-weight: bold;
             font-size: 2.8em;
             line-height: 1.1;
-            color: #3d2b1f;
+            color: #000;
         }
 
         h2 {
             font-family: 'Lora', Georgia, serif;
             font-weight: bold;
             font-size: 1.5em;
-            color: #3d2b1f;
+            color: #000;
             margin-top: 2em;
             margin-bottom: 0.5em;
         }
@@ -84,7 +71,7 @@
         .subhead {
             font-family: 'Lora', Georgia, serif;
             font-size: 1.2em;
-            color: #5a5a5a;
+            color: #000;
         }
 
         iframe,
@@ -128,8 +115,9 @@
         }
 
         .groundhog-table thead {
-            background: #3d2b1f;
-            color: #fff;
+            background: #fff;
+            color: #000;
+            border-bottom: 2px solid #000;
         }
 
         .groundhog-table th {
@@ -138,43 +126,46 @@
             font-family: 'Lora', Georgia, serif;
             font-size: 0.85em;
             letter-spacing: 0.03em;
+            font-weight: 600;
         }
 
         .groundhog-table td {
             padding: 0.7em 0.6em;
-            border-bottom: 1px solid #e0dbd3;
+            border-bottom: 1px solid #e5e5e5;
         }
 
         .groundhog-table tr:hover {
-            background: #f0ebe3;
+            background: none;
         }
 
         .groundhog-table .rank {
             font-weight: bold;
-            color: #888;
+            color: #000;
             width: 2em;
             text-align: center;
         }
 
         .groundhog-table .name {
             font-weight: bold;
-            color: #3d2b1f;
+            color: #000;
         }
 
         .groundhog-table .species {
-            color: #777;
+            color: #000;
             font-style: italic;
             font-size: 0.9em;
         }
 
         .groundhog-table .state {
             text-align: center;
+            color: #000;
         }
 
         .groundhog-table .accuracy {
             text-align: right;
             font-weight: bold;
             font-size: 1.1em;
+            color: #000;
         }
 
         /* Accuracy bar chart */
@@ -193,7 +184,7 @@
             text-align: right;
             padding-right: 12px;
             font-size: 0.8em;
-            color: #3d2b1f;
+            color: #000;
             flex-shrink: 0;
         }
 
@@ -250,12 +241,12 @@
             font-family: 'Lora', Georgia, serif;
             font-size: 2.5em;
             font-weight: bold;
-            color: #3d2b1f;
+            color: #000;
         }
 
         .highlight-card .label {
             font-size: 0.9em;
-            color: #777;
+            color: #000;
             margin-top: 0.3em;
         }
 
@@ -272,8 +263,8 @@
 
         /* Phil callout */
         .callout {
-            background: #fff3e0;
-            border-left: 4px solid #c46a3a;
+            background: #f5f5f5;
+            border-left: 4px solid #000;
             padding: 1.2em 1.5em;
             margin: 1.5em 0;
             border-radius: 0 6px 6px 0;
@@ -287,12 +278,12 @@
         .callout .callout-title {
             font-family: 'Lora', Georgia, serif;
             font-weight: bold;
-            color: #c46a3a;
+            color: #000;
             margin-bottom: 0.4em;
         }
 
         .byline {
-            color: #777;
+            color: #000;
             font-size: 0.9em;
         }
 
@@ -367,13 +358,7 @@
 
         <p>NOAA determines accuracy by comparing each groundhog's prediction (shadow = six more weeks of winter; no shadow = early spring) against March temperature averages for the contiguous U.S. over the past 20 years.</p>
 
-        <p>Data source: <a href="https://www.noaa.gov/heritage/stories/grading-groundhogs">NOAA -Grading the Groundhogs</a></p>
-    </div>
-
-    <div class="footer">
-        <div class="content">
-            <p>Data from <a href="https://www.noaa.gov/heritage/stories/grading-groundhogs">NOAA's Grading the Groundhogs</a>.</p>
-        </div>
+        <p style="text-align: center;">Data source: <a href="https://www.noaa.gov/heritage/stories/grading-groundhogs">NOAA -Grading the Groundhogs</a></p>
     </div>
 
     <script>
@@ -404,13 +389,12 @@
         data.forEach(d => {
             const isPhil = d.name === "Punxsutawney Phil";
             const tr = document.createElement('tr');
-            if (isPhil) tr.style.background = '#fff3e0';
             tr.innerHTML = `
                 <td class="rank">${d.rank}</td>
                 <td class="name">${d.name}</td>
                 <td class="species">${d.species}</td>
                 <td class="state">${d.state}</td>
-                <td class="accuracy" style="color: ${d.accuracy >= 60 ? '#5a8a2e' : d.accuracy >= 45 ? '#b89a2a' : '#c46a3a'}">${d.accuracy}%</td>
+                <td class="accuracy">${d.accuracy}%</td>
             `;
             tbody.appendChild(tr);
         });
